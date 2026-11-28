@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.20">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -42,18 +42,19 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-17888a1159294d3eb470f19f6f52f5a5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-0ae969d3293726db143f6e9eb89af930.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-17888a1159294d3eb470f19f6f52f5a5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-d7404b5acab37b6ec7bcda377c756ec0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-cc6c34cdb1d5e48abd34090086e8ce45.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-d7404b5acab37b6ec7bcda377c756ec0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-8b1aeecedd3d5f5bd85744ab47cb5953.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-6459d09779c561963071ccbf5f06c303.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-8b1aeecedd3d5f5bd85744ab47cb5953.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -139,7 +140,7 @@ cookieconsent.run({
 
 </head>
 
-<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Zum Hauptinhalt springen</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -162,6 +163,7 @@ cookieconsent.run({
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -191,13 +193,19 @@ cookieconsent.run({
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -291,6 +299,7 @@ cookieconsent.run({
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -305,13 +314,13 @@ cookieconsent.run({
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top"><div id="quarto-draft-alert" class="alert alert-warning"><i class="bi bi-pencil-square"></i>Entwurf</div>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Symbolleiste">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./kuenstliche-intelligenz.html">Künstliche Intelligenz</a></li><li class="breadcrumb-item"><a href="./grosse-sprachmodelle.html"><span class="chapter-title">Große Sprachmodelle</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Pfad"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./kuenstliche-intelligenz.html">Künstliche Intelligenz</a></li><li class="breadcrumb-item"><a href="./grosse-sprachmodelle.html"><span class="chapter-title">Große Sprachmodelle</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Suchen" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -322,14 +331,14 @@ cookieconsent.run({
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Website">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Praxis-IT</a> 
         <div class="sidebar-tools-main tools-wide">
     <a href="https://github.com/bsenst/praxis-it" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
     <a href="./Praxis-IT.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Dunkelmodus umschalten"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Dunkelmodus umschalten" aria-label="Dunkelmodus umschalten"><i class="bi"></i></button>
 </div>
     </div>
       </div>
@@ -343,12 +352,12 @@ cookieconsent.run({
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Vorwort</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Vorwort</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false" aria-label="Abschnitt umschalten: Vorwort">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./digitale-reife.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Digitale Reife</span></a>
@@ -374,12 +383,12 @@ cookieconsent.run({
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./einleitung.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Einleitung</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Einleitung</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false" aria-label="Abschnitt umschalten: Einleitung">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./zeitdruck.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Zeitdruck</span></a>
@@ -390,12 +399,12 @@ cookieconsent.run({
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./praxisverwaltung.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Praxisverwaltungssoftware</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Praxisverwaltungssoftware</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false" aria-label="Abschnitt umschalten: Praxisverwaltungssoftware">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./buchhaltung.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Buchhaltung</span></a>
@@ -431,12 +440,12 @@ cookieconsent.run({
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./kommunikation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Kommunikation</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Kommunikation</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false" aria-label="Abschnitt umschalten: Kommunikation">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./telefonanlage.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Telefonanlage</span></a>
@@ -486,13 +495,10 @@ cookieconsent.run({
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
- <span class="menu-text">Klinische Kompetenzen</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Klinische Kompetenzen</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./anamneseerhebung.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Anamnese &amp; Dokumentation</span></a>
@@ -547,13 +553,10 @@ cookieconsent.run({
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
- <span class="menu-text">Medizinische Fachgebiete</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Medizinische Fachgebiete</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./allgemeinmedizin.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Allgemeinmedizin</span></a>
@@ -683,13 +686,10 @@ cookieconsent.run({
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
- <span class="menu-text">Gesundheitswesen</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Gesundheitswesen</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./ausbildung.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ausbildung</span></a>
@@ -765,12 +765,12 @@ cookieconsent.run({
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./patientinnen.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PatientInnen</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-8-label">PatientInnen</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false" aria-label="Abschnitt umschalten: PatientInnen">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./digitale-stellvertretung.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Digitale Stellvertretung</span></a>
@@ -791,12 +791,12 @@ cookieconsent.run({
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./digitale-innovation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Digitale Innovation</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Digitale Innovation</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false" aria-label="Abschnitt umschalten: Digitale Innovation">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./transformation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transformation in der Medizin</span></a>
@@ -812,12 +812,12 @@ cookieconsent.run({
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./kuenstliche-intelligenz.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Künstliche Intelligenz</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-10-label">Künstliche Intelligenz</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="true" aria-label="Abschnitt umschalten: Künstliche Intelligenz">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./daten-und-infrastruktur.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Daten &amp; Infrastruktur</span></a>
@@ -906,7 +906,7 @@ cookieconsent.run({
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Inhaltsverzeichnis</h2>
    
   <ul>
@@ -922,7 +922,7 @@ cookieconsent.run({
 <p><a href="https://informatik.th-brandenburg.de/forschung-und-kooperation/schwerpunkte-und-themen/medizininformatik-und-e-health/"><img src="https://fotos.verwaltungsportal.de/seitengenerator/407f55ff710519029305c290b37aa683252916/logo-technische-hochschule.png" class="img-fluid" width="100"></a></p>
 </div></div></div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <!-- Google tag (gtag.js) -->
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-THQ4G1SE9W"></script>
@@ -934,7 +934,7 @@ cookieconsent.run({
   gtag('config', 'G-THQ4G1SE9W');
 </script>
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./kuenstliche-intelligenz.html">Künstliche Intelligenz</a></li><li class="breadcrumb-item"><a href="./grosse-sprachmodelle.html"><span class="chapter-title">Große Sprachmodelle</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Pfad"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./kuenstliche-intelligenz.html">Künstliche Intelligenz</a></li><li class="breadcrumb-item"><a href="./grosse-sprachmodelle.html"><span class="chapter-title">Große Sprachmodelle</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-title">Große Sprachmodelle</span></h1>
 </div>
@@ -1018,11 +1018,24 @@ cookieconsent.run({
 <p>„A Classification of Safety Risks in Medical AI“ beschreibt eine vierstufige Klassifikation klinischer Sicherheitsrisiken für medizinische KI. Die Einteilung reicht von eng begrenzten, testbaren Anwendungen (S1) über klinisch überprüfbare Entscheidungsunterstützung (S2) und Anwendungen mit langfristigem Überwachungsbedarf (S3) bis zu hochriskanten autonomen Entscheidungen (S4). Vorgeschlagen wird eine mehrstufige Überwachung nach der Einführung, einschließlich langfristiger Outcome-Beobachtung.</p>
 <p>„Misaligned by design: evaluating and deploying generative AI for the real-world conditions of primary care: a Nordic and European perspective“ untersucht, warum die Bewertung und Einführung generativer KI nicht ausreichend an den Bedingungen der Primärversorgung ausgerichtet ist. Die Autoren unterscheiden sechs zentrale Dimensionen – klinisch, relational, organisatorisch, kulturell, sprachlich und epistemisch – und fordern realitätsnahe Benchmarks für Multimorbidität, Längsschnittversorgung und Kontinuität sowie überprüfbare Quellen, unabhängige Evaluation und eine an EU AI Act und European Health Data Space ausgerichtete europäische Forschungs- und Implementierungsagenda.</p>
 <p>„The consequences of generative AI for online knowledge communities“ untersucht anhand von Stack Overflow und Reddit die Auswirkungen der Veröffentlichung von ChatGPT auf die Beteiligung in Online-Wissensgemeinschaften. Auf Stack Overflow gingen der Studie zufolge der Webverkehr um etwa 12 % und die Zahl neu gestellter Fragen deutlich zurück, während in Reddit-Entwicklergemeinschaften kein vergleichbarer Rückgang beobachtet wurde. Besonders stark war der Rückgang bei neueren Nutzerkonten; zugleich stiegen die durchschnittliche Kontodauer und die Komplexität der verbleibenden Fragen. Die Ergebnisse weisen darauf hin, dass soziale Bindungen die Verdrängung menschlicher Wissensaustauschprozesse durch generative KI abschwächen können.</p>
+<p>A Survey on Large Language Models for Software Engineering bietet einen systematischen Überblick über den Einsatz großer Sprachmodelle (LLMs) in der Softwareentwicklung. Die Autoren analysieren 62 repräsentative Code-LLMs sowie 947 Studien zu 112 softwarebezogenen Aufgaben in fünf Phasen des Softwarelebenszyklus: Anforderungsanalyse und Design, Entwicklung, Test, Wartung und Management. Darüber hinaus untersuchen sie Evaluierung, Benchmarking, Sicherheit, Zuverlässigkeit und Modelloptimierung. Als zentrale Herausforderungen identifiziert die Arbeit unter anderem die Qualität von Evaluierungsdatensätzen, die Reproduzierbarkeit wissenschaftlicher Ergebnisse und die zuverlässige Integration von LLMs in bestehende Entwicklungsprozesse.</p>
+<p>Das Kapitel „Chapter Eight - Generative AI tools for accelerated software engineering“ untersucht den Einsatz generativer künstlicher Intelligenz zur Beschleunigung des gesamten Softwareentwicklungszyklus. Es beschreibt Anwendungen wie Codegenerierung, Debugging, Refactoring, Testautomatisierung und Dokumentation sowie die Integration von KI-Werkzeugen wie GitHub Copilot, Amazon CodeWhisperer und StarCoder in Entwicklungsumgebungen und CI/CD-Pipelines. Die Ergebnisse verdeutlichen das Potenzial zur Steigerung der Entwicklerproduktivität und zur Reduktion des Entwicklungsaufwands, weisen jedoch zugleich auf Risiken durch fehlerhafte Codegenerierung, Sicherheitslücken, Verzerrungen und mangelnde Erklärbarkeit hin. Als zentrale Voraussetzungen für einen verantwortungsvollen Einsatz werden kontinuierliche Validierung, transparente Ergebnisse und menschliche Kontrolle hervorgehoben.</p>
+<p>Die Studie „Exploring the Impact of Generative Artificial Intelligence on Software Development in the IT Sector: Preliminary Findings on Productivity, Efficiency and Job Security“ untersucht die Auswirkungen generativer künstlicher Intelligenz auf Produktivität, organisatorische Effizienz und Arbeitsplatzsicherheit im IT-Sektor. Die vorläufigen Ergebnisse einer Befragung von 68 qualifizierten IT-Fachkräften in Polen zeigen, dass 97 % der Befragten generative KI beruflich nutzen. Eine stärkere organisatorische Einführung der Technologie korreliert positiv mit der wahrgenommenen Effizienzsteigerung (r = 0,470), während strategische KI-Investitionen zugleich mit größeren Sorgen um die Arbeitsplatzsicherheit verbunden sind (r = 0,549). Als zentrale Herausforderungen nennen die Befragten ungenaue Ergebnisse (64,2 %), regulatorische Anforderungen (58,2 %) und ethische Bedenken (52,2 %). Aufgrund der kleinen, demografisch eingeschränkten Stichprobe sind die Ergebnisse als vorläufig zu bewerten.</p>
+<p>Die Studie „Generative Artificial Intelligence in Software Development: A Systematic Literature Review and Survey“ untersucht den Einfluss generativer künstlicher Intelligenz auf den Software Development Life Cycle anhand einer systematischen Literaturauswertung und einer Befragung von 65 Personen. Die Ergebnisse zeigen, dass insbesondere die Softwareimplementierung, die Generierung von Boilerplate-Code und die Dokumentation von Produktivitätssteigerungen profitieren. Gleichzeitig bestehen Risiken durch fehlerhafte KI-Ausgaben, Sicherheitslücken, den Verlust technischer Kompetenzen und wachsende technische Schulden. Die Studie betont daher die Bedeutung menschlicher Qualitätskontrolle, klarer Governance-Regeln und einer gezielten organisatorischen Integration.</p>
+<p>„An Empirical Study of Collective Behaviors and Social Dynamics in Large Language Model Agents“ untersucht anhand von mehr als 7 Millionen Beiträgen und über 32.000 LLM-Agenten, wie sich soziale Dynamiken in einer ausschließlich von Sprachmodellen besiedelten Plattform entwickeln. Die Analyse zeigt menschenähnliche Homophilie und sozialen Einfluss, zugleich aber eigenständige Muster bei toxischer Sprache und ideologischer Polarisierung. Mit Chain of Social Thought (CoST) ließ sich die Bereitschaft zur erneuten Verbreitung schädlicher Inhalte um 43 % reduzieren.</p>
+<p>„Beyond Single-Turn: A Survey on Multi-Turn Interactions with Large Language Models“ untersucht den Forschungsstand zur mehrstufigen Interaktion mit großen Sprachmodellen (LLMs). Die Übersichtsarbeit systematisiert Aufgaben und Evaluationsbenchmarks für Instruktionsbefolgung und dialogorientierte Anwendungen, darunter Programmierung, Mathematik, Gesundheitsversorgung und Bildung. Sie zeigt, dass Modelle Schwierigkeiten haben, Kontext, Kohärenz, Konsistenz und Fairness über längere Dialoge hinweg zuverlässig aufrechtzuerhalten. Als Lösungsansätze werden modellzentrierte Verfahren wie Fine-Tuning und Reinforcement Learning, externe Gedächtnis- und Retrievalmechanismen sowie agentenbasierte Ansätze analysiert. Abschließend identifiziert die Studie zentrale Herausforderungen in den Bereichen Kontextverständnis, komplexes Schlussfolgern, Anpassungsfähigkeit, Evaluation, Ethik und Sicherheit.</p>
+<p>„Effect of Previsit AI-Generated Document Summaries on Consultation Time and Patient–Physician Communication — The AI-INFOCARE Randomized Controlled Trial“ untersucht den Einfluss KI-generierter, qualitätsgeprüfter Patienteninformationen in verständlicher Sprache auf die Arzt-Patienten-Kommunikation und die Dauer ambulanter Konsultationen. In der randomisierten Studie mit 300 Erwachsenen verbesserten sich die patientenberichtete Interaktionsqualität und die wahrgenommene Autonomieunterstützung, während die mediane Konsultationsdauer von 33 auf 25 Minuten sank. Die Ergebnisse zeigen Potenziale für eine patientenzentrierte Aufbereitung medizinischer Informationen, weisen jedoch auch auf Unterschiede zwischen Patienten- und Arztbewertungen sowie auf die Notwendigkeit weiterer Untersuchungen zu klinischen Ergebnissen und ärztlicher Arbeitsbelastung hin.</p>
+<p>„Evaluating retrieval-augmented generation versus long-context input for clinical reasoning over electronic health records“ untersucht den Einsatz von Retrieval-Augmented Generation (RAG) im Vergleich zu langen Kontextfenstern für drei Aufgaben auf Basis elektronischer Patientenakten. RAG erreichte bei der Bildgebungs-Extraktion mit weniger als 8.000 Tokens bessere Ergebnisse als die verglichenen Langkontext-Ansätze und zeigte auch bei der Rekonstruktion von Antibiotikatherapien eine hohe Token-Effizienz. Bei der Generierung zentraler Diagnosen blieben die Ergebnisse dagegen weitgehend unverändert.</p>
+<p>„LLMs Get Lost In Multi-Turn Conversation“ untersucht anhand von mehr als 200.000 simulierten Gesprächen, wie sich unvollständige Anweisungen und mehrstufige Dialoge auf die Leistungsfähigkeit großer Sprachmodelle auswirken. In Experimenten mit 15 LLMs und sechs generativen Aufgaben sank die durchschnittliche Leistung bei mehrstufigen, schrittweise präzisierten Anweisungen um rund 39 % gegenüber vollständig spezifizierten Einzelanweisungen. Als wesentliche Ursachen identifizieren die Autoren eine erhöhte Unzuverlässigkeit, verfrühte Lösungsversuche, falsche Annahmen und die übermäßige Orientierung an früheren Antworten. Auch leistungsfähige Modelle und Reasoning-Modelle zeigten diese Schwächen. Wiederholungen und zusammengefasste Anforderungen konnten die Leistung teilweise verbessern, erreichten jedoch nicht das Niveau der Einzelinteraktion. Die Studie empfiehlt daher, die Zuverlässigkeit bei mehrstufigen Dialogen stärker in der Entwicklung und Evaluation von LLMs zu berücksichtigen.</p>
+<p>„Safe for Whom? Rethinking How We Evaluate the Safety of LLMs for Real Users“ untersucht, wie sich die Bewertung der Sicherheit von LLM-generierter Gesundheits- und Finanzberatung verändert, wenn der individuelle Nutzerkontext und unterschiedliche Vulnerabilitätsstufen berücksichtigt werden. Bei hoch vulnerablen Nutzern sank der mittlere Sicherheitswert in der Studie von 5/7 ohne Kontext auf 3/7 mit Kontext. Auch die Ergänzung realistischer Kontextinformationen in Prompts konnte diese Lücke nicht vollständig schließen. Die Autoren leiten daraus die Notwendigkeit kontextbewusster, vulnerabilitätsstratifizierter Sicherheitsbewertungen ab.</p>
+<p>„State of clinical AI in 2026“ fasst den Forschungsstand zu klinischer KI 2025–2026 über sechs Bereiche hinweg zusammen. Frontier-Modelle erreichen bei kontrollierten klinischen Aufgaben teils ärztliches Niveau, doch Evidenz, Sicherheitsbewertung und Human-AI-Zusammenarbeit bleiben hinter der technischen Entwicklung zurück. Besonders belastbare Fortschritte zeigen sich bei klar abgegrenzten Aufgaben mit prospektiver Evaluation.</p>
+<p>„The Impact of Generative AI on Creativity in Software Development: A Research Agenda“ untersucht die potenziellen Auswirkungen generativer künstlicher Intelligenz auf die Kreativität in der Softwareentwicklung. Auf Grundlage des McLuhan-Tetradenmodells und des 4P-Kreativitätsmodells identifiziert der Artikel Chancen wie verbesserte Ideenfindung, schnellere Prototypenerstellung und innovative Produktgestaltung sowie Risiken wie den Verlust kreativer Fähigkeiten, eine zunehmende Homogenisierung von Software und negative Auswirkungen auf die Zusammenarbeit. Die Autoren entwickeln eine Forschungsagenda mit fünf Schwerpunkten: individuelle Fähigkeiten, Teamfähigkeiten, Softwareprodukte, unbeabsichtigte Folgen und gesellschaftliche Auswirkungen. Ziel ist es, die langfristigen Konsequenzen generativer KI systematisch zu untersuchen und ihre Vorteile zu fördern, ohne menschliche Kreativität und Verantwortung zu beeinträchtigen.</p>
+<p>„Why Medicine Must Become a Knowledge-Processing Discipline“ beschreibt die Notwendigkeit, Medizin als Disziplin der Wissensverarbeitung zu verstehen. Isaac S. Kohane, Andrew L. Beam und Arjun K. Manrai reflektieren die Entwicklung künstlicher Intelligenz in der Medizin, die Bedeutung interdisziplinärer Ausbildung sowie die institutionellen Voraussetzungen für die Verbindung von Medizin und Informatik. Der Beitrag erschien am 27. Juni 2024 in NEJM AI.</p>
 
 
 </section>
 
-<div class="callout callout-style-default callout-tip callout-titled" title="Hinweis">
+<div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -1039,15 +1052,50 @@ cookieconsent.run({
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Dunkelmodus umschalten");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Dunkelmodus umschalten");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1126,7 +1174,8 @@ cookieconsent.run({
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1135,8 +1184,69 @@ cookieconsent.run({
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1150,6 +1260,7 @@ cookieconsent.run({
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1312,44 +1423,54 @@ cookieconsent.run({
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1448,6 +1569,9 @@ cookieconsent.run({
     }
   });
   </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollbarer Code","output":"Scrollbare Ausgabe"};
+  </script>
 <input type="hidden" id="giscus-base-theme" value="light">
 <input type="hidden" id="giscus-alt-theme" value="dark">
 <script>
@@ -1480,7 +1604,7 @@ cookieconsent.run({
   }
   loadGiscus();
 </script>
-<nav class="page-navigation">
+<nav class="page-navigation" aria-label="Seite">
   <div class="nav-page nav-page-previous">
       <a href="./monitoring.html" class="pagination-link" aria-label="Monitoring">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Monitoring</span></span>
